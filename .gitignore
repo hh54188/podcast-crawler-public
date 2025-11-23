@@ -1,0 +1,17 @@
+node_modules
+.idea
+*.prod
+downloads/*.txt
+downloads/*.m4a
+downloads/*.mp3
+
+# HAR files contain sensitive API keys and authentication data
+HAR_files/*.har
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Token files (should be configured by users)
+xyz/token.json

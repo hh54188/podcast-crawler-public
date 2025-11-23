@@ -1,0 +1,72 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: pcspy-configmap
+data:
+  MYSQL_USER: 
+  MYSQL_PWD: 
+  MYSQL_HOST: 
+  MYSQL_PORT: "25060"
+  MYSQL_DB: podcast_crawler
+  NODE_ENV: prod
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pcspy
+spec:
+  selector:
+    app: pcspy
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pcspy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pcspy
+  template:
+    metadata:
+      labels:
+        app: pcspy
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/xxx/podcast-crawler:latest
+          ports:
+            - containerPort: 80
+          imagePullPolicy: Always 
+          env: 
+            - name: MYSQL_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: pcspy-configmap
+                  key: MYSQL_USER
+            - name: MYSQL_PWD
+              valueFrom:
+                configMapKeyRef:
+                  name: pcspy-configmap
+                  key: MYSQL_PWD
+            - name: MYSQL_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: pcspy-configmap
+                  key: MYSQL_HOST
+            - name: MYSQL_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: pcspy-configmap
+                  key: MYSQL_PORT
+            - name: MYSQL_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: pcspy-configmap
+                  key: MYSQL_DB
+      imagePullSecrets: 
+        - name: ghcr-login-secret

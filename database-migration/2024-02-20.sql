@@ -1,0 +1,2 @@
+ALTER TABLE program ADD COLUMN `thumbnailBase64Value` TEXT DEFAULT NULL;
+
